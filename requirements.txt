@@ -1,0 +1,46 @@
+# FinSight Backend — Lightweight RAG Pipeline
+# NO torch, NO sentence-transformers, NO heavy ML libs
+
+# ── Web framework ────────────────────────────────────────────────
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# ── Gemini AI (text generation + embeddings) ─────────────────────
+google-genai>=0.3.0
+google-ai-generativelanguage>=0.6.15
+
+# ── Vector store (Qdrant Cloud — remote only) ────────────────────
+qdrant-client>=1.18.0
+
+# ── Keyword retrieval (pure Python BM25) ─────────────────────────
+rank_bm25==0.2.2
+
+# ── PDF extraction ───────────────────────────────────────────────
+pypdf2==3.0.1
+
+# ── Text chunking ────────────────────────────────────────────────
+langchain-text-splitters==0.3.8
+
+# ── Tokenization (chunk size estimation) ─────────────────────────
+tiktoken==0.9.0
+
+# ── Configuration & validation ───────────────────────────────────
+pydantic==2.11.1
+pydantic-settings==2.8.1
+python-dotenv==1.1.0
+
+# ── Logging ──────────────────────────────────────────────────────
+structlog==25.1.0
+
+# ── HTTP client (required by qdrant-client / google-genai) ───────
+httpx==0.28.1
+
+# ── Evaluation only (not needed in production Docker image) ──────
+# Install manually for local eval runs: pip install ragas langchain-google-genai
+# ragas
+# langchain-google-genai
+
+ragas
+langchain-google-genai
+python-multipart

@@ -1,0 +1,70 @@
+# ── Secrets & environment ────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Python ───────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.egg
+*.egg-info/
+dist/
+build/
+wheels/
+sdist/
+.eggs/
+pip-wheel-metadata/
+MANIFEST
+
+# ── Virtual environments ─────────────────────────────────────────
+venv/
+.venv/
+env/
+.env/
+ENV/
+
+# ── Testing & coverage ───────────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+nosetests.xml
+test-results/
+
+# ── Type checkers ────────────────────────────────────────────────
+.mypy_cache/
+.dmypy.json
+.pyright/
+.ruff_cache/
+
+# ── Logs (local dev only — ephemeral on Render) ──────────────────
+logs/
+*.log
+*.jsonl
+
+# ── Docker ───────────────────────────────────────────────────────
+.dockerignore
+
+# ── IDEs & editors ───────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Jupyter (eval notebooks) ─────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Eval outputs ─────────────────────────────────────────────────
+eval/results/
+eval/*.csv
+eval/*.json
+!eval/ground_truth.json
