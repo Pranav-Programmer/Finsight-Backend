@@ -8,16 +8,49 @@ services:
     plan: free
     region: oregon
     dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+
     envVars:
+
+      # ── Secrets (set manually in Render dashboard) ─────────────
       - key: GEMINI_API_KEY
-        sync: false          # set manually in Render dashboard
+        sync: false
       - key: QDRANT_URL
         sync: false
       - key: QDRANT_API_KEY
         sync: false
+
+      # ── Gemini models ───────────────────────────────────────────
+      - key: GEMINI_GENERATION_MODEL
+        value: gemma-3-27b-it
+      - key: GEMINI_EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: EMBEDDING_DIMENSION
+        value: 768
+
+      # ── Qdrant ──────────────────────────────────────────────────
       - key: COLLECTION_NAME
         value: finsight_docs
+
+      # ── Chunking ────────────────────────────────────────────────
+      - key: CHUNK_SIZE
+        value: 512
+      - key: CHUNK_OVERLAP
+        value: 64
+
+      # ── Retrieval ───────────────────────────────────────────────
+      - key: TOP_K_VECTOR
+        value: 10
+      - key: TOP_K_BM25
+        value: 10
+      - key: TOP_K_FINAL
+        value: 5
+      - key: VECTOR_WEIGHT
+        value: 0.6
+      - key: BM25_WEIGHT
+        value: 0.4
+
+      # ── Server ──────────────────────────────────────────────────
       - key: LOG_LEVEL
         value: INFO
-    healthCheckPath: /health
-    autoDeploy: true
